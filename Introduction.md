@@ -28,7 +28,9 @@ For today, I just want to get you started. I can cover additional features in a 
 ##Architecture
 SQLVer creates a SQL schema, named sqlver, in the current database (in which you run the SQLVer script). SQLVer uses a single DDL Database Trigger for logging. Other than that, no other changes are made outside of the sqlver schema.  SQLVer can be uninstalled with a single command:
 
-`EXEC sqlver.spUninstall`
+```
+EXEC sqlver.spUninstall
+```
 
 All of that is to say, it is perfectly safe to install SQLVer in any database that you want—in a Dev environment or a Production environment.  But, as any prudent DBA should do, don’t take my word for it:  feel free to look at the source code.
 
@@ -48,20 +50,26 @@ After installing, tracking will automatically be enabled.  Look at the output in
 
 To try this out, you could do something like:
 
-`CREATE TABLE tblTest (Id int);`
+```
+CREATE TABLE tblTest (Id int);
 
-`ALTER TABLE tblTest ADD Name varchar(50);`
+ALTER TABLE tblTest ADD Name varchar(50);
+```
 
 
 To inspect the version information that has been logged, you can simply run:
 
-`EXEC sqlver.ver`
+```
+EXEC sqlver.ver
+```
 
 This will return a list of all objects in the database, listed in descending order of the date last modified.  Note that the user who last modified the object is listed, as well as comments and some other information.
 
 If you are interested in the history a particular object, you can run:
 
-`EXEC sqlver.ver @ObjectName = 'tblTest', @MaxVersions=5`
+```
+EXEC sqlver.ver @ObjectName = 'tblTest', @MaxVersions=5
+```
 
 Note that this also returns a column for SchemaLogId.  This value is useful if you want to retrieve a particular version.  To do so, simply run:
 
@@ -72,8 +80,10 @@ One note on the source output:  Due to limitations in the SQL PRINT function, PR
 
 You are always free to directly query the underlying tables as well:
 
-`SELECT *`
- `FROM sqlver.tblSchemaLog`
+```
+SELECT *
+FROM sqlver.tblSchemaLog
+```
 
 Note that the real stored procedure that retrieves version information is sqlver.spVersion  SQLVer makes use of synonyms to create “shortcuts” to frequently used procedures.  Thus, when we EXEC sqlver.ver this is really a synonym that will execute the stored procedure sqlver.spVersion
 

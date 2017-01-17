@@ -28,7 +28,7 @@ For today, I just want to get you started. I can cover additional features in a 
 ##Architecture
 SQLVer creates a SQL schema, named sqlver, in the current database (in which you run the SQLVer script). SQLVer uses a single DDL Database Trigger for logging. Other than that, no other changes are made outside of the sqlver schema.  SQLVer can be uninstalled with a single command:
 
-```
+```sql
 EXEC sqlver.spUninstall
 ```
 
@@ -50,7 +50,7 @@ After installing, tracking will automatically be enabled.  Look at the output in
 
 To try this out, you could do something like:
 
-```
+```sql
 CREATE TABLE tblTest (Id int);
 
 ALTER TABLE tblTest ADD Name varchar(50);
@@ -59,7 +59,7 @@ ALTER TABLE tblTest ADD Name varchar(50);
 
 To inspect the version information that has been logged, you can simply run:
 
-```
+```sql
 EXEC sqlver.ver
 ```
 
@@ -67,7 +67,7 @@ This will return a list of all objects in the database, listed in descending ord
 
 If you are interested in the history a particular object, you can run:
 
-```
+```sql
 EXEC sqlver.ver @ObjectName = 'tblTest', @MaxVersions=5
 ```
 
@@ -80,7 +80,7 @@ One note on the source output:  Due to limitations in the SQL PRINT function, PR
 
 You are always free to directly query the underlying tables as well:
 
-```
+```sql
 SELECT *
 FROM sqlver.tblSchemaLog
 ```

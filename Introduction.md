@@ -17,7 +17,7 @@ Regardless, tracking changes on production SQL Servers is critically important. 
 This is the real world in which I have been living anyway.
 
 ##What is SQLVer?
-Fortunately, some years ago I created a passive version tracking solution in SQL and have used it successfully for a long time. Wherever I go now, my SQLVer is one of the first things I set up when I begin working in a new environment. I have recently posted SQLVer as an open-source project on SourceForge, and thought I’d write about it here.  I suspect many people working with SQL databases can benefit from it. You can download SQLVer from: https://sourceforge.net/projects/sqlver
+Fortunately, some years ago I created a passive version tracking solution in SQL and have used it successfully for a long time. Wherever I go now, my SQLVer is one of the first things I set up when I begin working in a new environment. I have recently posted SQLVer as an open-source project on GitHub, and thought I’d write about it here.  I suspect many people working with SQL databases can benefit from it. You can download SQLVer from: https://github.com/DavidRueter/SQLVer
 
 SQLVer is really just a couple of tables, a handful of stored procedures and a DDL database trigger. But the results are pretty useful. SQLVer is entirely T-SQL based, and makes good use of a DDL database trigger. Many of you have probably built your own solutions for tracking changes in a similar way, so I am not suggesting that SQLVer is in any way revolutionary. But it sure does make working with production systems safer and easier, and helps me do a better job.
 
@@ -42,7 +42,7 @@ SQLVer does create a third table, sqlver.tblSysRTLog, but this is not used by ve
 Since SQLVer makes use of a DDL trigger, you don’t need to do anything in order to benefit from SQLVer:  you can simply install it, and all future DDL changes including CREATE TABLE, ALTER TABLE, CREATE INDEX, CREATE PROCEDURE, etc. will automatically be logged for you.
 
 **Installing**
-To install, simply download the SQLVer SQL file and execute it in SSMS.  You can download the file attached to this story, or you can download the current version from https://sourceforge.net/projects/sqlver
+To install, simply download the SQLVer SQL file and execute it in SSMS.  You can download the file attached to this story, or you can download the current version from https://github.com/DavidRueter/SQLVer
 
 After installing, tracking will automatically be enabled.  Look at the output in the Messages tab in SSMS for additional tips and examples.
 

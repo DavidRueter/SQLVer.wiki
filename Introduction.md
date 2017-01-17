@@ -87,7 +87,7 @@ FROM sqlver.tblSchemaLog
 
 Note that the real stored procedure that retrieves version information is sqlver.spVersion  SQLVer makes use of synonyms to create “shortcuts” to frequently used procedures.  Thus, when we EXEC sqlver.ver this is really a synonym that will execute the stored procedure sqlver.spVersion
 
-As I mentioned before, there is a lot more that SQLVer does.  I will cover these in a future article, or you can look for more information at https://sourceforge.net/projects/sqlver
+As I mentioned before, there is a lot more that SQLVer does.  I will cover these in a future article, or you can look for more information at [https://github.com/DavidRueter/SQLVer](https://github.com/DavidRueter/SQLVer)
 
 I am also eager to hear your comments and suggestions, and even to have you contribute code to the project  if you are interested.
 

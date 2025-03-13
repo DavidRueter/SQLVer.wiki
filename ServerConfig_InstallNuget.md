@@ -12,5 +12,7 @@ To install NuGet:
   `'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe',`
   `'C:\SQLVer\Tools\nuget.exe'`
 `)`
-1.This will result in nuget.exe being placed in C:\SQLVer\Tools
-1.You can then close the PowerShell window.
+
+This will result in nuget.exe being placed in C:\SQLVer\Tools
+
+Leave the PowerShell window open, as you will use it again in the next step.

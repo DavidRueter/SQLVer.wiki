@@ -6,10 +6,11 @@ To install NuGet:
 
 1. We recommend the nuget.exe be installed (i.e. placed) directly in the C:\SQLVer\Tools folder.
 1. Inside the PowerShell window, paste the following and press Enter:
-`(new-object System.Net.WebClient).DownloadFile(`
-  `'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe',`
-  `'C:\SQLVer\Tools\nuget.exe'`
-`)`
+```(new-object System.Net.WebClient).DownloadFile(
+  'https://dist.nuget.org/win-x86-commandline/latest/nuget.exe',
+  'C:\SQLVer\Tools\nuget.exe'
+)
+```
 
 This will result in nuget.exe being placed in C:\SQLVer\Tools
 

@@ -8,4 +8,6 @@ This will result in a folder named Microsoft.Net.Compilers.xxx being created in 
 
 Make note of the specific folder name (such as Microsoft.Net.Compilers.4.2.0 ), as the folder name is version-specific.
 
+Leave the PowerShell window open to use in the next step.
+
 Note: if you already have the C# command line compiler `csc.exe` installed elsewhere on the server, it is not absolutely required that you install another copy using these instructions. But you will need to know the full path to the `csc.exe `file.

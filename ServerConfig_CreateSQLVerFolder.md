@@ -12,4 +12,6 @@ Once you have created this folder, go ahead and create these sub-folders:
 
 Just leave all of these folders empty for the time being.
 
+For simplicity we recommend that you open a P
+
 Note: it is technically possible for SQLVer to do this part of the setup from inside SQL. But for visibility and reliability of the installation process we currently require the administrator created these folders by hand.

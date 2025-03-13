@@ -8,7 +8,7 @@ However there are some optional advanced features that require some additional i
 
 There are more details to know about each of these steps, but here is a high-level outline of how to install the prerequisites for these optional advanced features:
 
-1. [Create a folder C:\SQLVer on the SQLServer](ServerConfig_CreateSQLVerFolder)
+1. [Create a folder C:\SQLVer on the SQLServer](Server Config: Create C:\SQLVer Folder)
 1. Install NuGet (if not already installed)
 1. Install the C# command line compiler (csc.exe) using NuGet (if not already installed)
 1. Create a symbolic link C:\SQLVer\Tools\csc that points to the C# compiler folder

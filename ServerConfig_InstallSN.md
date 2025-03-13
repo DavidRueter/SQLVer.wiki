@@ -12,31 +12,49 @@ netfx` is perfectly fine, and is a lot simpler.)
 
 In the PowerShell window, paste the following and press Enter:
 ```
-$dotnetURL = "https://download.visualstudio.microsoft.com/download/pr/6f043b39-b3d2-4f0a-92bd-99408739c98d/fa16213ea5d6464fa9138142ea1a3446/dotnet-sdk-8.0.407-win-x64.exe"
-$installerPath = "$env:TEMP\dotnet-sdk-8.0.407-win-x64.exe"
-
-Invoke-WebRequest -Uri $dotnetURL -OutFile $installerPath
-Start-Process -FilePath $installerPath -ArgumentList "/quiet /norestart" -Wait
-
-
 # Prevent the PowerShell window from closing immediately
 function Pause {
-    Write-Host ""
-    Write-Host "Press Enter to exit..." -ForegroundColor Yellow
-    Read-Host | Out-Null
+    Read-Host -Prompt "Press Enter to exit..."
 }
+
+# Define the target base directory
+$dotnetSDKBase = "C:\Program Files (x86)\Microsoft SDKs\Windows"
+
+# Define the symbolic link name
+$symlinkPath = "C:\SQLVer\Tools\netfx"
 
 # Ensure the script is running as Administrator
 $CurrentUser = [Security.Principal.WindowsIdentity]::GetCurrent()
 $Principal = New-Object Security.Principal.WindowsPrincipal $CurrentUser
 if (-Not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     Write-Host "Error: Please run PowerShell as Administrator." -ForegroundColor Red
+    Write-Host "Attempting to restart as Administrator..."
+    Start-Process PowerShell -ArgumentList "-NoProfile -ExecutionPolicy Bypass -File `"$PSCommandPath`"" -Verb RunAs
+    exit 1
+}
+
+# Check if the .NET SDK directory exists
+if (-Not (Test-Path $dotnetSDKBase)) {
+    Write-Host "Error: .NET SDK directory not found at $dotnetSDKBase" -ForegroundColor Red
     Pause
     exit 1
 }
 
+# Get the most recent SDK version directory
+$latestSDK = Get-ChildItem -Path $dotnetSDKBase | Sort-Object Name -Descending | Select-Object -First 1
+
+if (-Not $latestSDK) {
+    Write-Host "Error: No .NET SDK installations found in $dotnetSDKBase" -ForegroundColor Red
+    Pause
+    exit 1
+}
+
+# Define the NETFX 4.5.1 Tools folder inside the latest SDK directory
+$dotnetSDKBase = $latestSDK.FullName + "\bin\"
+$latestSDK = Get-ChildItem -Path $dotnetSDKBase | Sort-Object Name -Descending | Select-Object -First 1
+
 # Define the actual NETFX 4.5.1 Tools path
-$netfxToolsPath = "C:\Program Files (x86)\Microsoft SDKs\Windows\v8.1A\bin\NETFX 4.5.1 Tools"
+$netfxToolsPath = $latestSDK.FullName
 
 # Verify if the NETFX Tools folder exists
 if (-Not (Test-Path $netfxToolsPath)) {
@@ -45,18 +63,10 @@ if (-Not (Test-Path $netfxToolsPath)) {
     exit 1
 }
 
-# Define the symbolic link name
-
-$symlinkPath = "C:\SQLVer\Tools\netfx"
-
 # Remove existing symlink if it exists
-#if (Test-Path $symlinkPath) {
-#    Write-Host "Removing existing symbolic link: $symlinkPath"
-#    Remove-Item -Path $symlinkPath -Force
-#}
-
-if (Test-Path $symlinkPath) {
-cmd /c rmdir $symlinkPath
+if ((Get-Item $symlinkPath) -is [System.IO.DirectoryInfo] -and ((Get-Item $symlinkPath).Attributes -band [System.IO.FileAttributes]::ReparsePoint)) {
+    Write-Host "Removing existing symbolic link: $symlinkPath"
+    cmd /c rmdir $symlinkPath
 }
 
 # Create the symbolic link
@@ -68,11 +78,12 @@ if (Test-Path $symlinkPath) {
     Write-Host "Symbolic link created successfully!" -ForegroundColor Green
 } else {
     Write-Host "Error: Failed to create symbolic link." -ForegroundColor Red
+    Pause
+    exit 1
 }
 
 # Pause before exiting to keep the window open
 Pause
-
 ```
 
 

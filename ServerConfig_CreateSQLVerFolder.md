@@ -7,8 +7,28 @@ Once you have created this folder, go ahead and create these sub-folders:
 * `C:\SQLVer\Tools`
 * `C:\SQLVer\Temp`
 * `C:\SQLVer\SQLVerCLR`
-* `C:\SQLVer\AssemblyLibrary`
 * `C:\SQLVer\AssemblyCache`
+* `C:\SQLVer\AssemblyLibrary`
+
+We recommend that you create these folders by open an Administrator Powershell window: use the Windows search (by the Start button) to search for PowerShell, then right-click "Windows PowerShell Desktop App" and then click "Run as Administrator"
+
+(You will use the PowerShell window again on future install steps, so leave it open.)
+
+Copy the following and paste into the PowerShell window:
+
+`cd \SQLVer`
+
+`md Tools`
+
+`md Temp`
+
+`md SQLVerCLR`
+
+`md AssemblyCache`
+
+`md AssemblyLibrary`
+
+
 
 Just leave all of these folders empty for the time being.
 

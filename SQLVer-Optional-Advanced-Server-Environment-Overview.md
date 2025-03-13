@@ -10,8 +10,7 @@ There are more details to know about each of these steps, but here is a high-lev
 
 1. [Create a folder C:\SQLVer on the SQLServer](ServerConfig_CreateSQLVerFolder)
 1. [Install NuGet](ServerConfig_InstallNuget) (if not already installed)
-1. [Install the C# command line compiler (csc.exe) using NuGet](ServerConfig_InstallCSC) (if not already installed)
-1. [Create a symbolic link C:\SQLVer\Tools\csc that points to the C# compiler folder](ServerConfig_LinkToCSC)
+1. [Install the C# command line compiler (csc.exe) using NuGet](ServerConfig_InstallCSC) (if not already installed) and create symbolic link
 1. [Copy or install the Microsoft sn.exe utility](ServerConfig_InstallSN)
 1. [Install 7-Zip](ServerConfig_Install7Zip)
 1. Optionally install the SQLVerCLR.exe server that hosts CLR assemblies used by SQL

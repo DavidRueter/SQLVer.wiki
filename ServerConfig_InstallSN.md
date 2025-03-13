@@ -12,6 +12,13 @@ netfx` is perfectly fine, and is a lot simpler.)
 
 In the PowerShell window, paste the following and press Enter:
 ```
+$dotnetURL = "https://download.visualstudio.microsoft.com/download/pr/6f043b39-b3d2-4f0a-92bd-99408739c98d/fa16213ea5d6464fa9138142ea1a3446/dotnet-sdk-8.0.407-win-x64.exe"
+$installerPath = "$env:TEMP\dotnet-sdk-8.0.407-win-x64.exe"
+
+Invoke-WebRequest -Uri $dotnetURL -OutFile $installerPath
+Start-Process -FilePath $installerPath -ArgumentList "/quiet /norestart" -Wait
+
+
 # Prevent the PowerShell window from closing immediately
 function Pause {
     Read-Host -Prompt "Press Enter to exit..."

@@ -13,6 +13,6 @@ To install NuGet:
 
 This will result in nuget.exe being placed in C:\SQLVer\Tools
 
-_**Leave the PowerShell window open, as you will use it again in the next step.**_
+_**You will use the PowerShell window again on future install steps, so leave it open.**_
 
 Note: If you prefer you could manually download NuGet from https://www.nuget.org/downloads

@@ -6,6 +6,8 @@ If you do not have the `sn.exe` available to copy, proceed with the following st
 
 Note: Since some people still run Windows Server 2016, these instructions assume you are installing .NET 8 (current version as of 3/13/2025). But you can find the address of the current version here:  https://dotnet.microsoft.com/en-us/download/dotnet/8.0  ...or https://dotnet.microsoft.com/en-us/download/dotnet/9.0 if you are on a later version of Windows.
 
+If you do opt to manually download the .NET SDK you can either install it, or open it (with 7-Zip or similar) to extract just `sn.exe` and `sn.exe.config`.
+
 Remember...the ONLY thing we really need is the `sn.exe` and `sn.exe.config` files, and they are not too particular about .NET versions. It is super annoying that we have to go to all this trouble. (Copying these two files from a different machine to a folder `C:\SQLVer\Tools\
 netfx` is perfectly fine, and is a lot simpler.)
 

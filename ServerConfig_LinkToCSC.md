@@ -10,4 +10,4 @@ In the PowerShell window, type (or paste) the following and then press Enter:
 
 But in the last line be sure that the folder name (i.e. version number) exactly matches the folder where your C# compiler resides.
 
-Leave the PowerShell window open to use in the next step.
+You will use the PowerShell window again on future install steps, so leave it open.

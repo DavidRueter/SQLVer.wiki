@@ -18,6 +18,11 @@ $installerPath = "$env:TEMP\dotnet-sdk-8.0.407-win-x64.exe"
 Invoke-WebRequest -Uri $dotnetURL -OutFile $installerPath
 Start-Process -FilePath $installerPath -ArgumentList "/quiet /norestart" -Wait
 
+# Delete the installer after installation
+if (Test-Path $installerPath) {
+    Remove-Item -Path $installerPath -Force
+    Write-Host "Deleted temporary installer file: $installerPath"
+}
 
 # Prevent the PowerShell window from closing immediately
 function Pause {
@@ -91,6 +96,7 @@ if (Test-Path $symlinkPath) {
 
 # Pause before exiting to keep the window open
 Pause
+
 ```
 
 

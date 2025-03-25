@@ -14,17 +14,15 @@ netfx` is perfectly fine, and is a lot simpler.)
 
 In the PowerShell window, paste the following and press Enter:
 ```
-$dotnetURL = "https://download.visualstudio.microsoft.com/download/pr/6f043b39-b3d2-4f0a-92bd-99408739c98d/fa16213ea5d6464fa9138142ea1a3446/dotnet-sdk-8.0.407-win-x64.exe"
-$installerPath = "$env:TEMP\dotnet-sdk-8.0.407-win-x64.exe"
+# $dotnetURL = "https://download.visualstudio.microsoft.com/download/pr/6f043b39-b3d2-4f0a-92bd-99408739c98d/fa16213ea5d6464fa9138142ea1a3446/dotnet-sdk-8.0.407-win-x64.exe"
+
+# $installerPath = "$env:TEMP\dotnet-sdk-8.0.407-win-x64.exe"
+
+$dotnetURL = "https://download.visualstudio.microsoft.com/download/pr/b0032fde-aac9-4c3e-b78c-4bd605910241/8d2aa21baac4aef9b996671cd8a48fb2/dotnet-sdk-9.0.202-win-x64.exe"
+$installerPath = "$env:TEMP\dotnet-sdk-9.0.202-win-x64.exe"
 
 Invoke-WebRequest -Uri $dotnetURL -OutFile $installerPath
 Start-Process -FilePath $installerPath -ArgumentList "/quiet /norestart" -Wait
-
-# Delete the installer after installation
-if (Test-Path $installerPath) {
-    Remove-Item -Path $installerPath -Force
-    Write-Host "Deleted temporary installer file: $installerPath"
-}
 
 # Prevent the PowerShell window from closing immediately
 function Pause {
@@ -94,6 +92,15 @@ if (Test-Path $symlinkPath) {
     Write-Host "Error: Failed to create symbolic link." -ForegroundColor Red
     Pause
     exit 1
+}
+
+Write-Host "About to delete temp files." -ForegroundColor Red
+Pause
+
+# Delete the installer after installation
+if (Test-Path $installerPath) {
+    Remove-Item -Path $installerPath -Force
+    Write-Host "Deleted temporary installer file: $installerPath"
 }
 
 # Pause before exiting to keep the window open
